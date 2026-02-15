@@ -1,0 +1,27 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: proto-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: proto_db
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    command: --default-authentication-plugin=mysql_native_password
+
+  tomcat:
+    image: tomcat:10.1
+    container_name: proto-tomcat
+    ports:
+      - "8083:8080"
+    volumes:
+      - ../app:/usr/local/tomcat/webapps/ROOT
+    depends_on:
+      - db
+
+volumes:
+  mysql-data:
